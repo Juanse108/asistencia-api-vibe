@@ -1,0 +1,25 @@
+app = "asistencia-api-vibe"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3000"
+  DB_PATH = "/data/asistencia.sqlite"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  processes = ["app"]
+
+[[mounts]]
+  source = "asistencia_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  processes = ["app"]
+  memory_mb = 256
